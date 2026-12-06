@@ -157,4 +157,4 @@ So the only thing a send carries is that a run happened, and CLI and API runs co
 
 Regenerated on each release, for daily updated numbers click on chart or visit [structurelint.adamczyk.ovh/docs/usage-statistics](https://structurelint.adamczyk.ovh/docs/usage-statistics).
 
-[![Last 12 months usage statistics](https://adamczyk.ovh/img/stats/structurelint.png?date=2026-08-19)](https://adamczyk.ovh/img/stats/structurelint.png)
+[![Last 12 months usage statistics](https://structurelint.adamczyk.ovh/img/stats/structurelint.png?date=2026-12-06)](https://structurelint.adamczyk.ovh/img/stats/structurelint.png)

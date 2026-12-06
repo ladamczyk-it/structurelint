@@ -8,7 +8,7 @@ keywords: [structurelint privacy, opt-in telemetry, usage statistics, cli teleme
 
 Structurelint counts its own runs, and only with your say-so. The first interactive run asks; the answer is stored as `stats: true | false` in your [`structure.config.*`](./configuration.md) (spliced into your own source, so comments and formatting survive) and never asked again — edit or delete the key to change it. The [JavaScript API](./javascript-api.md) never prompts: `stats` is a required boolean on `lint()`, so the calling host states its own user's consent.
 
-![Structurelint monthly usage — runs per month](https://adamczyk.ovh/img/stats/structurelint.png)
+![Structurelint monthly usage — runs per month](https://structurelint.adamczyk.ovh/img/stats/structurelint.png)
 
 A counted run posts one constant to `https://stats.adamczyk.ovh`, the same body every time, whether it came from the CLI or the API:
 
