@@ -2,7 +2,7 @@
 
 Lint your project's file and folder structure against rules you define: every stray file and every missing one is flagged, locally, in CI and in code AI agents write. A CLI and a JavaScript API, and an optional check inside [qoq](https://qoq.adamczyk.ovh/).
 
-Docs: [structurelint.adamczyk.ovh](https://structurelint.adamczyk.ovh/)
+Docs: [structurelint.adamczyk.ovh](https://structurelint.adamczyk.ovh/) · Author: [Łukasz Adamczyk](https://adamczyk.ovh/)
 
 ## Rationale
 
