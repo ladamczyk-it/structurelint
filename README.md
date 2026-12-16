@@ -1,8 +1,17 @@
 # @ladamczyk/structurelint
 
-Lint your project's file and folder structure against rules you define: every stray file and every missing one is flagged, locally, in CI and in code AI agents write. A CLI and a JavaScript API, and an optional check inside [qoq](https://qoq.adamczyk.ovh/).
+![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ladamczyk-it/structurelint/main.yml?logo=github&style=for-the-badge)
+![Docusaurus Build Status](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fwp.hapi.ovh%2Fapi%2Fbadges%2Fladamczyk-it%2Fstructurelint%2Fcc.xml&query=%2FProjects%2FProject%2F%40lastBuildStatus&style=for-the-badge&logo=docusaurus&label=Docs)
+![NPM Downloads](https://img.shields.io/npm/dm/%40ladamczyk%2Fstructurelint?logo=npm&style=for-the-badge)
 
-Docs: [structurelint.adamczyk.ovh](https://structurelint.adamczyk.ovh/) · Author: [Łukasz Adamczyk](https://adamczyk.ovh/)
+![NPM Version](https://img.shields.io/npm/v/%40ladamczyk%2Fstructurelint?label=NPM%20version)
+![NPM Unpacked Size](https://img.shields.io/npm/unpacked-size/%40ladamczyk%2Fstructurelint?label=Size)
+![NPM License](https://img.shields.io/npm/l/%40ladamczyk%2Fstructurelint?label=License&color=blue)
+
+[![Homepage](https://img.shields.io/github/package-json/homepage/ladamczyk-it/structurelint?label=Homepage&color=orange&style=plastic)](https://structurelint.adamczyk.ovh/)
+[![Author](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fladamczyk-it%2Fstructurelint%2Frefs%2Fheads%2Fmain%2Fpackage.json&query=%24.author.name&label=Author&color=orange&style=plastic)](https://adamczyk.ovh/)
+
+Lint your project's file and folder structure against rules you define: every stray file and every missing one is flagged, locally, in CI and in code AI agents write. A CLI and a JavaScript API, and an optional check inside [qoq](https://qoq.adamczyk.ovh/).
 
 ## Rationale
 
