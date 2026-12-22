@@ -35,7 +35,7 @@ This package ships **two entry points**, built by a single unified Rolldown conf
 - A rule is a **folder rule** iff it has `children`; otherwise it is a **file rule**. To allow an empty folder, give it `children: []`.
 - `resolveCwdPath` from `@ladamczyk/qoq-utils` concatenates without a separator, so paths are passed with a leading `/` (see `src/lint.ts`)
 - `structure.config.ts` at the repo root dogfoods the tool against this package's own `src/` layout
-- `AGENTS.md` is the consumer-facing context file for agents using this tool; `CLAUDE.md` (this file) is for development
+- `README.md` is the consumer-facing documentation; `CLAUDE.md` (this file) is for development
 
 <!-- docs-site -->
 

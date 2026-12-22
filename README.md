@@ -35,7 +35,7 @@ npx @ladamczyk/structurelint
 
 ## Usage
 
-Create a `structure.config.ts` (or `.js`, `.mjs`, `.cjs`) at your project root that default-exports a config, then run `structurelint`:
+Create a `structure.config.ts` (or `.js`, `.mjs`, `.cjs`) at your project root that default-exports a config (auto-discovered up to the nearest `package.json`; there is no `--config` flag, and `.ts` configs run directly without a build step), then run `structurelint`:
 
 ```bash
 structurelint              # validate, pretty output
@@ -52,9 +52,9 @@ It exits with code `0` when the structure is valid and `1` when there are violat
 
 ## Config
 
-The config default-exports an object: an optional `structureRoot` (defaults to `.`), an optional `ignorePatterns` list, the `structure` array (allowed children of the root), and an optional `rules` map of reusable named rules referenced via `{ ruleId }`.
+The config default-exports an object: an optional `structureRoot` (defaults to `.`), an optional `ignorePatterns` list (supports `*`, `**`, and `?`; `node_modules` and `.git` are always ignored), the `structure` array (allowed children of the root), and an optional `rules` map of reusable named rules referenced via `{ ruleId }`.
 
-A rule is a folder rule when it has `children`, otherwise it is a file rule. The `name` is a literal or a template:
+A rule is a folder rule when it has `children`, otherwise it is a file rule (use `children: []` for an empty folder). Set `required: true` on a rule to make at least one matching entry mandatory in its parent folder, and `folderRecursionLimit` on a referenced rule to cap recursion depth along a branch. The `name` is a literal or a template:
 
 | Token in `name`          | Matches                            |
 | ------------------------ | ---------------------------------- |
@@ -127,6 +127,11 @@ const result = await lint({ config: { structureRoot: 'src', structure }, stats: 
 ```
 
 Additional named exports: `validate`, `loadConfig`, `templateToRegex`, `globToRegex`, `isIgnored`, `DEFAULT_PATH`, `DEFAULT_IGNORE`, `DEFAULT_CONFIG_FILES`, and the TypeScript types (`IStructureConfig`, `IStructureRule`, `IRuleRef`, `TStructureNode`, `IViolation`, `ILintOptions`, `ILintResult`).
+
+Each violation in `result.violations` is `{ path, type, message, expected }`:
+
+- `type: 'unexpected'` — a file or folder matched no rule at its level; `expected` lists the allowed name patterns for that entry kind (folders vs files).
+- `type: 'missing'` — a `required` rule had no matching entry; `expected` is `[rule.name]`.
 
 ## AI agents and CI
 
