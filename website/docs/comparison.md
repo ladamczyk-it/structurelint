@@ -53,3 +53,39 @@ export default {
 ```
 
 With Structurelint, a stray `src/components/helper_old.js` fails because **no rule allows it**, not only because of its case. ls-lint checks the names of the files that are there. See [Rules](./rules.md) for templates and recursion, and [Recipes](./recipes.md) for full layouts.
+
+## Benchmark
+
+Measured on December 27, 2026 against synthetic valid trees (`src/index.js` plus `N` component folders, each containing `index.js`, `<Name>.js`, and `<Name>.spec.js` with one-line JS files). Direct binary execution (no `npx`), 2 warmup runs, median of 10 runs (5 runs for ESLint on the medium and large fixtures):
+
+- **Machine:** Intel Core i7-8650U (8 CPUs), Linux 7.0.0-48-generic x86_64, Node.js `v24.15.0`
+- **Versions:** `@ls-lint/ls-lint` `v2.3.2` (native Go binary `ls-lint-linux-amd64`), `@ladamczyk/structurelint` `1.1.6`, `eslint` `10.17.0` + `eslint-plugin-project-structure` `3.14.7`
+
+| Tool                                                      | 301 files (100 components) | 1,501 files (500 components) | 4,501 files (1,500 components) |
+| --------------------------------------------------------- | -------------------------: | ---------------------------: | -----------------------------: |
+| `ls-lint` (`v2.3.2`, native Go binary)                    |                      16 ms |                        42 ms |                         127 ms |
+| `structurelint` (`1.1.6`, `.mjs` config)                  |                      99 ms |                       159 ms |                         242 ms |
+| `structurelint` (`1.1.6`, `.ts` config)                   |                     128 ms |                       197 ms |                         271 ms |
+| `eslint` + `project-structure` (`projectStructureParser`) |                     426 ms |                     1,119 ms |                       2,242 ms |
+| `eslint` + `project-structure` (default JS parser)        |                     464 ms |                     1,224 ms |                       2,517 ms |
+
+### Depth-5 recursive tree
+
+Same rules nested via `components/{PascalCase}/nested/{PascalCase}/...` (branching factor 2, `folderRecursionLimit: 6` for `structurelint` and `eslint-plugin-project-structure`; idiomatic recursive `src/components:` without `**/*` for `ls-lint`):
+
+| Tool                                                      | 1,861 files (620 components) | 4,651 files (1,550 components) |
+| --------------------------------------------------------- | ---------------------------: | -----------------------------: |
+| `ls-lint` (`v2.3.2`, native Go binary, no `**/*` glob)    |                        93 ms |                         220 ms |
+| `structurelint` (`1.1.6`, `.mjs` config)                  |                       164 ms |                         221 ms |
+| `structurelint` (`1.1.6`, `.ts` config)                   |                       192 ms |                         253 ms |
+| `eslint` + `project-structure` (`projectStructureParser`) |                     1,362 ms |                       2,635 ms |
+| `eslint` + `project-structure` (default JS parser)        |                     1,412 ms |                       3,138 ms |
+
+Notes:
+
+- **On flat trees, `ls-lint` is fastest at every size** (6.1× faster than `structurelint` on 301 files, narrowing to 1.9× on 4,501 files as Node startup becomes less of the total). It is a compiled Go binary checking names and casing, not an allowlist with `required` entries.
+- **On the depth-5 recursive tree (4,651 files), `structurelint` (`.mjs`) effectively tied the native Go binary** (221 ms vs 220 ms; with a `src/components/**/*` glob, `ls-lint` took 267 ms).
+- **`structurelint` (`.mjs`) was 4.3× to 9.3× faster than standalone ESLint + `eslint-plugin-project-structure` on flat trees, and 8.3× to 11.9× faster on the depth-5 recursive tree**, even with `projectStructureParser` (which returns an empty AST stub to skip parsing). Using a `.ts` config adds about 28–38 ms for config transpilation.
+- **Depth-5 violation check:** a stray PascalCase file directly at `src/components/HelperOld.js` passed `ls-lint`'s recursive `src/components:` rule, while both `structurelint` and `eslint-plugin-project-structure` rejected it because no rule allows a file there. Removing a required `index.js` at depth 5 failed `structurelint` via `required: true`.
+- If `eslint-plugin-project-structure` runs inside an ESLint pass you already execute, you avoid paying ESLint startup twice. Structurelint's gain is running as a separate parallel check with `--json` output and a JS API.
+- Fixtures use minimal one-line `.js` files; on real TypeScript/React codebases, ESLint's default parser also parses source code contents.
